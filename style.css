@@ -1,0 +1,107 @@
+:root {
+    --primary-color: #00BFA5;
+    --dark-text: #333;
+    --body-font: 'Poppins', sans-serif;
+}
+
+body {
+    font-family: var(--body-font);
+    color: var(--dark-text);
+}
+
+.navbar-brand {
+    font-weight: 700;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: #00a08a;
+    border-color: #00a08a;
+}
+
+.btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.section-padding {
+    padding: 80px 0;
+}
+
+.hero-section {
+    padding: 100px 0;
+    background-color: #f8f9fa;
+}
+
+.hero-section h1 {
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+.social-proof {
+    margin-top: 20px;
+    font-weight: 600;
+    color: #555;
+}
+
+.logos-section {
+    padding: 40px 0;
+    background-color: #fff;
+    filter: grayscale(100%);
+    opacity: 0.6;
+}
+
+.feature-icon {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+}
+
+.feature-list li {
+    margin-bottom: 10px;
+}
+
+.testimonial-card {
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.testimonial-card img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.testimonial-card .name {
+    font-weight: 600;
+}
+
+.final-cta-section {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.footer {
+    background-color: #222;
+    color: #ccc;
+}
+
+.footer a {
+    color: #ccc;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: white;
+}

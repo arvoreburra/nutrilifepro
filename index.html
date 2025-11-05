@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriLife Pro</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .modal-content {
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .form-control {
+      border-radius: 10px;
+    }
+
+    .btn-primary {
+      border-radius: 10px;
+    }
+
+    .modal-backdrop.show {
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-title {
+      font-weight: 600;
+    }
+
+    .text-button {
+      background: none;
+      border: none;
+      color: #0d6efd;
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 0.95rem;
+      padding: 0;
+    }
+
+    .text-button:hover {
+      color: #084298;
+    }
+
+    .alert {
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+      <i class="bi bi-check-circle-fill feature-icon me-2"></i>
+      <a class="navbar-brand" href="#">NutriLife Pro</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link" href="#features">Recursos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimonials">Depoimentos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pricing">Preços</a></li>
+          <li class="nav-item ms-lg-3">
+            <a class="btn btn-primary" href="#" data-bs-toggle="modal" data-bs-target="#loginModal">Comece Agora</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content p-4">
+        <div class="modal-header border-0">
+          <h5 class="modal-title" id="loginModalLabel">Entrar no NutriLife Pro</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <form id="loginForm">
+            <div class="form-floating mb-3">
+              <input type="email" class="form-control" id="loginEmail" placeholder="email@exemplo.com" required>
+              <label for="loginEmail">E-mail</label>
+            </div>
+
+            <div class="form-floating mb-3">
+              <input type="password" class="form-control" id="loginPassword" placeholder="Senha" required>
+              <label for="loginPassword">Senha</label>
+            </div>
+
+            <button class="btn btn-primary w-100 py-2 mb-3" type="submit">Entrar</button>
+
+            <div class="text-center">
+              <span class="text-muted">Não tem conta?</span>
+              <button class="text-button" type="button" data-bs-target="#registerModal" data-bs-toggle="modal" data-bs-dismiss="modal">Crie uma aqui</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content p-4">
+        <div class="modal-header border-0">
+          <h5 class="modal-title" id="registerModalLabel">Crie sua conta</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <div id="registerAlert" class="alert alert-success d-none text-center py-2">Conta criada com sucesso!</div>
+
+          <form id="registerForm">
+            <div class="form-floating mb-3">
+              <input type="text" class="form-control" id="registerName" placeholder="Seu nome completo" required>
+              <label for="registerName">Nome completo</label>
+            </div>
+
+            <div class="form-floating mb-3">
+              <input type="email" class="form-control" id="registerEmail" placeholder="email@exemplo.com" required>
+              <label for="registerEmail">E-mail</label>
+            </div>
+
+            <div class="form-floating mb-3">
+              <input type="password" class="form-control" id="registerPassword" placeholder="Senha" required>
+              <label for="registerPassword">Senha</label>
+            </div>
+
+            <button class="btn btn-primary w-100 py-2 mb-3" type="submit">Registrar</button>
+
+            <div class="text-center">
+              <span class="text-muted">Já tem uma conta?</span>
+              <button class="text-button" type="button" data-bs-target="#loginModal" data-bs-toggle="modal" data-bs-dismiss="modal">Entre aqui</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+    <header class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1>O software de nutrição que impulsiona seus resultados</h1>
+                    <p class="lead my-4">Gerencie seus pacientes, crie planos alimentares personalizados e acompanhe o progresso, tudo em um só lugar.</p>
+                    <a href="#pricing" class="btn btn-primary btn-lg">Experimente de graça por 14 dias</a>
+                    <p class="social-proof mt-3">⭐ Junte-se a mais de 10.000 nutricionistas satisfeitos!</p>
+                </div>
+                <div class="col-lg-6 mt-4 mt-lg-0">
+                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=2070&auto=format&fit=crop" class="img-fluid rounded shadow" alt="Nutricionista usando um laptop">
+                </div>
+            </div>
+        </div>
+    </header>
+    <section id="features" class="section-padding">
+        <div class="container">
+            <div class="row align-items-center mb-5">
+                <div class="col-lg-6">
+                    <img src="https://plus.unsplash.com/premium_photo-1687975124304-fb6fd27594fb?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170" class="img-fluid rounded" alt="Planos alimentares">
+                </div>
+                <div class="col-lg-6 mt-4 mt-lg-0 ps-lg-5">
+                    <h2>Planos Alimentares Simplificados</h2>
+                    <p>Crie dietas completas em minutos com nosso banco de dados de alimentos e modelos personalizáveis.</p>
+                    <ul class="list-unstyled feature-list">
+                        <li><i class="bi bi-check-circle-fill feature-icon"></i> Cálculo automático de macronutrientes.</li>
+                        <li><i class="bi bi-check-circle-fill feature-icon"></i> Milhares de alimentos na base de dados.</li>
+                        <li><i class="bi bi-check-circle-fill feature-icon"></i> Gere listas de compras automáticas.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row align-items-center section-padding">
+                <div class="col-lg-6 order-lg-2">
+                    <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=2012&auto=format&fit=crop" class="img-fluid rounded" alt="Acompanhamento de pacientes">
+                </div>
+                <div class="col-lg-6 mt-4 mt-lg-0 pe-lg-5 order-lg-1">
+                    <h2>Acompanhe o Progresso dos Seus Pacientes</h2>
+                    <p>Visualize a evolução dos seus pacientes com gráficos intuitivos e mantenha a motivação em alta.</p>
+                    <ul class="list-unstyled feature-list">
+                        <li><i class="bi bi-check-circle-fill feature-icon"></i> Registro de peso, medidas e fotos.</li>
+                        <li><i class="bi bi-check-circle-fill feature-icon"></i> Chat direto para comunicação segura.</li>
+                        <li><i class="bi bi-check-circle-fill feature-icon"></i> Agendamento de consultas integrado.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="section-padding bg-light">
+        <div class="container text-center">
+            <h2 class="mb-5">O que os nutricionistas dizem</h2>
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="testimonial-card bg-white text-center p-4 mb-4">
+                        <img src="https://i.pravatar.cc/150?img=1" alt="Foto de Maria Souza" class="mx-auto mb-3">
+                        <p class="fst-italic">"O NutriLife Pro transformou meu consultório. Consigo ser muito mais produtiva e meus pacientes adoram a interatividade do aplicativo."</p>
+                        <p class="name mt-3 mb-0">Maria Souza</p>
+                        <small class="text-muted">Nutricionista Clínica</small>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="testimonial-card bg-white text-center p-4 mb-4">
+                        <img src="https://i.pravatar.cc/150?img=3" alt="Foto de João Pereira" class="mx-auto mb-3">
+                        <p class="fst-italic">"A melhor plataforma que já utilizei. É intuitiva, completa e o suporte ao cliente é simplesmente fantástico. Recomendo a todos!"</p>
+                        <p class="name mt-3 mb-0">João Pereira</p>
+                        <small class="text-muted">Nutricionista Esportivo</small>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="testimonial-card bg-white text-center p-4 mb-4">
+                        <img src="https://i.pravatar.cc/150?img=5" alt="Foto de Ana Costa" class="mx-auto mb-3">
+                        <p class="fst-italic">"Meus pacientes estão muito mais engajados desde que comecei a usar o software. A funcionalidade de diário alimentar é um diferencial."</p>
+                        <p class="name mt-3 mb-0">Ana Costa</p>
+                        <small class="text-muted">Especialista em Nutrição Funcional</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+  <section id="pricing" class="section-padding text-center py-5">
+    <div class="container">
+      <h2 class="mb-5">Um plano perfeito para você</h2>
+      <div class="row justify-content-center">
+<div class="col-lg-4">
+  <div class="card mb-4 rounded-3 shadow-sm">
+    <div class="card-header py-3">
+      <h4 class="my-0 fw-normal">Individual</h4>
+    </div>
+    <div class="card-body">
+      <h1 class="card-title pricing-card-title">R$29<small class="text-body-secondary fw-light">/mês</small></h1>
+      <ul class="list-unstyled mt-3 mb-4">
+        <li>Até 25 pacientes ativos</li>
+        <li>Planos alimentares ilimitados</li>
+        <li>Suporte via e-mail</li>
+      </ul>
+      <button type="button" class="w-100 btn btn-lg btn-outline-primary" data-bs-toggle="modal" data-bs-target="#checkoutModalIndividual">Assinar Agora</button>
+    </div>
+  </div>
+</div>
+
+<div class="col-lg-4">
+  <div class="card mb-4 rounded-3 shadow-sm border-primary">
+    <div class="card-header py-3 text-bg-primary border-primary">
+      <h4 class="my-0 fw-normal">Profissional</h4>
+    </div>
+    <div class="card-body">
+      <h1 class="card-title pricing-card-title">R$49<small class="text-body-secondary fw-light">/mês</small></h1>
+      <ul class="list-unstyled mt-3 mb-4">
+        <li>Pacientes ilimitados</li>
+        <li>App para o paciente</li>
+        <li>Suporte prioritário via chat</li>
+      </ul>
+      <button type="button" class="w-100 btn btn-lg btn-primary" data-bs-toggle="modal" data-bs-target="#checkoutModalProfissional">Assinar Agora</button>
+    </div>
+  </div>
+</div>
+
+  </section>
+
+    <section class="final-cta-section section-padding text-center">
+        <div class="container">
+            <h2 class="display-5 fw-bold">Pronto para otimizar sua prática clínica?</h2>
+            <p class="lead my-4">Comece seu teste gratuito de 14 dias. Sem cartão de crédito, sem compromisso.</p>
+            <a href="#" class="btn btn-light btn-lg">Começar meu teste gratuito</a>
+        </div>
+    </section>
+    
+    <footer class="footer pt-5 pb-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5>NutriLife Pro</h5>
+                    <p>O software completo para nutricionistas que desejam crescer.</p>
+                </div>
+                <div class="col-lg-2 col-6 mb-4 mb-lg-0">
+                    <h5>Produto</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Recursos</a></li>
+                        <li><a href="#">Preços</a></li>
+                        <li><a href="#">Segurança</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-6 mb-4 mb-lg-0">
+                    <h5>Empresa</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Sobre nós</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5>Siga-nos</h5>
+                    <a href="#" class="fs-4 me-3"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="fs-4 me-3"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="fs-4"><i class="bi bi-linkedin"></i></a>
+                </div>
+            </div>
+            <hr class="my-4">
+            <p class="text-center text-white-50">© 2025 NutriLife Pro. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+    <!-- ==================== MODAL CHECKOUT INDIVIDUAL ==================== -->
+<div class="modal fade" id="checkoutModalIndividual" tabindex="-1" aria-labelledby="checkoutModalIndividualLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content p-4">
+      <div class="modal-header border-0">
+        <h5 class="modal-title" id="checkoutModalIndividualLabel">Assinatura - Plano Individual</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="container">
+          <main>
+            <div class="py-3 text-center">
+              <i class="bi bi-person-circle text-primary" style="font-size: 3rem;"></i>
+              <h2 class="mt-2">Checkout - Plano Individual</h2>
+              <p class="lead">Complete seus dados para ativar o plano Individual e começar a usar o NutriLife Pro.</p>
+            </div>
+
+            <div class="row g-4">
+              <!-- Carrinho -->
+              <div class="col-md-5 col-lg-4 order-md-last">
+                <h4 class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="text-primary">Seu Plano</span>
+                  <span class="badge bg-primary rounded-pill">1</span>
+                </h4>
+                <ul class="list-group mb-3 shadow-sm rounded-3">
+                  <li class="list-group-item d-flex justify-content-between lh-sm">
+                    <div>
+                      <h6 class="my-0">Plano Individual</h6>
+                      <small class="text-body-secondary">Até 25 pacientes ativos</small>
+                    </div>
+                    <span class="text-body-secondary">R$ 29/mês</span>
+                  </li>
+                  <li class="list-group-item d-flex justify-content-between">
+                    <span>Total</span>
+                    <strong>R$ 29</strong>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Formulário -->
+              <div class="col-md-7 col-lg-8">
+                <h4 class="mb-3">Informações de Pagamento</h4>
+                <form id="checkoutFormIndividual" class="needs-validation" novalidate>
+                  <div class="row g-3">
+                    <div class="col-sm-6">
+                      <label for="firstNameInd" class="form-label">Nome</label>
+                      <input type="text" class="form-control" id="firstNameInd" required>
+                    </div>
+                    <div class="col-sm-6">
+                      <label for="lastNameInd" class="form-label">Sobrenome</label>
+                      <input type="text" class="form-control" id="lastNameInd" required>
+                    </div>
+                    <div class="col-12">
+                      <label for="emailInd" class="form-label">E-mail</label>
+                      <input type="email" class="form-control" id="emailInd" placeholder="voce@exemplo.com" required>
+                    </div>
+                    <div class="col-12">
+                      <label for="addressInd" class="form-label">Endereço</label>
+                      <input type="text" class="form-control" id="addressInd" placeholder="Rua, número, bairro" required>
+                    </div>
+                  </div>
+
+                  <hr class="my-4">
+                  <h4 class="mb-3">Pagamento</h4>
+                  <div class="form-check">
+                    <input id="creditInd" name="paymentMethodInd" type="radio" class="form-check-input" checked required>
+                    <label class="form-check-label" for="creditInd">Cartão de crédito</label>
+                  </div>
+                  <div class="form-check">
+                    <input id="pixInd" name="paymentMethodInd" type="radio" class="form-check-input" required>
+                    <label class="form-check-label" for="pixInd">PIX</label>
+                  </div>
+
+                  <div class="row gy-3 mt-2">
+                    <div class="col-md-6">
+                      <label for="cc-nameInd" class="form-label">Nome no cartão</label>
+                      <input type="text" class="form-control" id="cc-nameInd" required>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="cc-numberInd" class="form-label">Número do cartão</label>
+                      <input type="text" class="form-control" id="cc-numberInd" required>
+                    </div>
+                    <div class="col-12">
+                      <label for="cc-numberPro" class="form-label">CVV</label>
+                      <input type="text" class="form-control" id="numberPro" required>
+                    </div>
+                  </div>
+
+                  <hr class="my-4">
+                  <button class="w-100 btn btn-primary btn-lg" type="submit">Confirmar Assinatura</button>
+                </form>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL CHECKOUT PROFISSIONAL ==================== -->
+<div class="modal fade" id="checkoutModalProfissional" tabindex="-1" aria-labelledby="checkoutModalProfissionalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content p-4">
+      <div class="modal-header border-0">
+        <h5 class="modal-title" id="checkoutModalProfissionalLabel">Assinatura - Plano Profissional</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="container">
+          <main>
+            <div class="py-3 text-center">
+              <i class="bi bi-briefcase-fill text-primary" style="font-size: 3rem;"></i>
+              <h2 class="mt-2">Checkout - Plano Profissional</h2>
+              <p class="lead">Complete seus dados para ativar o plano Profissional e liberar todos os recursos premium.</p>
+            </div>
+
+            <div class="row g-4">
+              <!-- Carrinho -->
+              <div class="col-md-5 col-lg-4 order-md-last">
+                <h4 class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="text-primary">Seu Plano</span>
+                  <span class="badge bg-primary rounded-pill">1</span>
+                </h4>
+                <ul class="list-group mb-3 shadow-sm rounded-3">
+                  <li class="list-group-item d-flex justify-content-between lh-sm">
+                    <div>
+                      <h6 class="my-0">Plano Profissional</h6>
+                      <small class="text-body-secondary">Pacientes ilimitados e suporte premium</small>
+                    </div>
+                    <span class="text-body-secondary">R$ 49/mês</span>
+                  </li>
+                  <li class="list-group-item d-flex justify-content-between">
+                    <span>Total</span>
+                    <strong>R$ 49</strong>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Formulário -->
+              <div class="col-md-7 col-lg-8">
+                <h4 class="mb-3">Informações de Pagamento</h4>
+                <form id="checkoutFormProfissional" class="needs-validation" novalidate>
+                  <div class="row g-3">
+                    <div class="col-sm-6">
+                      <label for="firstNamePro" class="form-label">Nome</label>
+                      <input type="text" class="form-control" id="firstNamePro" required>
+                    </div>
+                    <div class="col-sm-6">
+                      <label for="lastNamePro" class="form-label">Sobrenome</label>
+                      <input type="text" class="form-control" id="lastNamePro" required>
+                    </div>
+                    <div class="col-12">
+                      <label for="emailPro" class="form-label">E-mail</label>
+                      <input type="email" class="form-control" id="emailPro" placeholder="voce@exemplo.com" required>
+                    </div>
+                    <div class="col-12">
+                      <label for="addressPro" class="form-label">Endereço</label>
+                      <input type="text" class="form-control" id="addressPro" placeholder="Rua, número, bairro" required>
+                    </div>
+                  </div>
+
+                  <hr class="my-4">
+                  <h4 class="mb-3">Pagamento</h4>
+                  <div class="form-check">
+                    <input id="creditPro" name="paymentMethodPro" type="radio" class="form-check-input" checked required>
+                    <label class="form-check-label" for="creditPro">Cartão de crédito</label>
+                  </div>
+                  <div class="form-check">
+                    <input id="pixPro" name="paymentMethodPro" type="radio" class="form-check-input" required>
+                    <label class="form-check-label" for="pixPro">PIX</label>
+                  </div>
+
+                  <div class="row gy-3 mt-2">
+                    <div class="col-md-6">
+                      <label for="cc-namePro" class="form-label">Nome no cartão</label>
+                      <input type="text" class="form-control" id="cc-namePro" required>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="cc-numberPro" class="form-label">Número do cartão</label>
+                      <input type="text" class="form-control" id="cc-numberPro" required>
+                    </div>
+                    <div class="col-12">
+                      <label for="cc-numberPro" class="form-label">CVV</label>
+                      <input type="text" class="form-control" id="numberPro" required>
+                    </div>
+                  </div>
+
+                  <hr class="my-4">
+                  <button class="w-100 btn btn-primary btn-lg" type="submit">Confirmar Assinatura</button>
+                </form>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+      <script>
+    // Simulação de registro
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const alertBox = document.getElementById('registerAlert');
+      alertBox.classList.remove('d-none');
+
+      setTimeout(() => {
+        alertBox.classList.add('d-none');
+        const modal = bootstrap.Modal.getInstance(document.getElementById('registerModal'));
+        modal.hide();
+
+        const loginModal = new bootstrap.Modal(document.getElementById('loginModal'));
+        loginModal.show();
+      }, 2000);
+    });
+
+    // Simulação de login e redirecionamento
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      window.location.href = "dashboard.html";
+    });
+  </script>
+</body>
+</html>
